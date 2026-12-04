@@ -27,11 +27,16 @@ require('dotenv').config();
 const app = express();
 
 // CORS Configuration for production
-const allowedOrigins = [
+const allowedOrigins = process.env.CLIENT_URL
+ ? process.env.CLIENT_URL.split(',')
+ :[
   'http://localhost:3000',
   'https://fovea-opticals-frontend.onrender.com', // Your frontend on Render
-  'https://fovea-opticals-mern.onrender.com' // Your backend on Render
-];
+  'https://fovea-opticals-mern.onrender.com', // Your backend on Render
+  'https://foveaopticals.com',
+  'https://www.foveaopticals.com',
+  'https://fovea-opticals-mern.pages.dev'
+  ];
 
 app.use(cors({
   origin: function (origin, callback) {
@@ -75,9 +80,6 @@ console.log('🔍 Deployment Diagnostics:');
 console.log('- Mongoose version:', require('mongoose').version);
 console.log('- Node version:', process.version);
 console.log('- MONGODB_URI present:', !!process.env.MONGODB_URI);
-console.log('- MONGODB_URI starts with:', process.env.MONGODB_URI ? 
-  process.env.MONGODB_URI.substring(0, 50) + '...' : 'MISSING');
-console.log('- NODE_ENV:', process.env.NODE_ENV);
 // Add explicit strictQuery setting for mongoose 6
 mongoose.set('strictQuery', false);
 
@@ -110,9 +112,6 @@ mongoose.connect(MONGODB_URI, {
   console.log('2. Verify your username and password');
   console.log('3. Check if your IP is whitelisted in MongoDB Atlas');
   console.log('4. Ensure network connectivity');
-  console.log('Connection string (masked):', 
-    MONGODB_URI.replace(/mongodb\+srv:\/\/[^:]+:[^@]+@/, 'mongodb+srv://USER:PASSWORD@')
-  );
   process.exit(1);
 });
 
